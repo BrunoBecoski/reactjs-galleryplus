@@ -5,9 +5,7 @@ import { InputText } from "./input-text";
 
 import SearchIcon from "../assets/icons/search.svg?react";
 
-interface PhotosSearchProps extends React.ComponentProps<"input"> {}
-
-export function PhotosSearch({ ...props }: PhotosSearchProps) {
+export function PhotosSearch() {
   const [inputValue, setInputValue] = React.useState("");
 
   const debounceSetValue = React.useCallback(
