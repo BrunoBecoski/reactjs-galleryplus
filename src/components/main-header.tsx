@@ -4,6 +4,8 @@ import { Link } from "react-router";
 
 import { Container } from "./container";
 import { Button } from "./button";
+import { PhotosSearch } from "./photos-search";
+import { Divider } from "./divider";
 
 import LogoImg from "../assets/images/galeria-plus-full-logo.svg?react";
 
@@ -19,6 +21,10 @@ export function MainHeader({ className, ...props }: MainHeaderProps) {
       <Link to="/">
         <LogoImg className="h-5" />
       </Link>
+
+      <PhotosSearch />
+
+      <Divider orientation="vertical" className="h-10" />
 
       <div className="flex items-center gap-3">
         <Button>Nova foto</Button>
