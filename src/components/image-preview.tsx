@@ -1,0 +1,29 @@
+import React from "react";
+import { tv } from "tailwind-variants";
+
+export const imagePreviewVariants = tv({
+  base: "rounded-lg overflow-hidden",
+});
+
+export const imagePreviewImageVariants = tv({
+  base: "size-full object-cover",
+});
+
+interface ImagePreviewProps extends React.ComponentProps<"img"> {
+  imageClassName?: string;
+}
+
+export function ImagePreview({
+  className,
+  imageClassName,
+  ...props
+}: ImagePreviewProps) {
+  return (
+    <div className={imagePreviewVariants({ className })}>
+      <img
+        className={imagePreviewImageVariants({ className: imageClassName })}
+        {...props}
+      />
+    </div>
+  );
+}

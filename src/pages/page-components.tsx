@@ -8,7 +8,7 @@ import { Divider } from "../components/divider";
 import { InputText } from "../components/input-text";
 import { InputCheckbox } from "../components/input-checkbox";
 import { InputSingleFile } from "../components/input-single-file";
-import { ImageFilePreview } from "../components/image-file-preview";
+import { ImagePreview } from "../components/image-preview";
 import { Text } from "../components/text";
 import {
   Dialog,
@@ -87,7 +87,7 @@ export function PageComponents() {
           form={form}
           allowedExtensions={["png", "jpg", "jpeg", "webp"]}
           maxFileSizeInMB={50}
-          replaceBy={<ImageFilePreview src={fileSource} alt="Imagem" />}
+          replaceBy={<ImagePreview src={fileSource} alt="Imagem" />}
           {...form.register("file")}
         />
       </div>
@@ -107,7 +107,7 @@ export function PageComponents() {
                 form={form}
                 allowedExtensions={["png", "jpg", "jpeg", "webp"]}
                 maxFileSizeInMB={50}
-                replaceBy={<ImageFilePreview src={fileSource} alt="Imagem" />}
+                replaceBy={<ImagePreview src={fileSource} alt="Imagem" />}
                 {...form.register("file")}
               />
             </DialogBody>
