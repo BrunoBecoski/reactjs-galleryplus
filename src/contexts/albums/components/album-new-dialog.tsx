@@ -4,7 +4,7 @@ import { Button } from "../../../components/button";
 import { InputText } from "../../../components/input-text";
 import { Text } from "../../../components/text";
 import { Skeleton } from "../../../components/skeleton";
-import { ImagePreview } from "../../../components/image-preview";
+import { PhotoImageSelectable } from "../../photos/components/photo-image-selectable";
 import {
   Dialog,
   DialogBody,
@@ -38,6 +38,10 @@ export function AlbumNewDialog({ trigger }: AlbumNewDialogProps) {
     },
   ];
 
+  function handleTogglePhoto(selected: boolean, photoId: string) {
+    console.log(photoId, selected);
+  }
+
   return (
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
@@ -55,11 +59,14 @@ export function AlbumNewDialog({ trigger }: AlbumNewDialogProps) {
             {!isLoadingPhotos && (
               <div className="flex flex-wrap gap-2">
                 {photos.map((photo) => (
-                  <ImagePreview
+                  <PhotoImageSelectable
                     key={photo.id}
                     src={`/images/${photo.imageId}`}
                     title={photo.title}
-                    className="size-20"
+                    imageClassName="size-20"
+                    onSelectImage={(selected) =>
+                      handleTogglePhoto(selected, photo.id)
+                    }
                   />
                 ))}
               </div>
@@ -70,7 +77,7 @@ export function AlbumNewDialog({ trigger }: AlbumNewDialogProps) {
                 {Array.from({ length: 4 }).map((_, index) => (
                   <Skeleton
                     key={`photo-loading-${index}`}
-                    className="size-20 rounded"
+                    className="size-20 rounded-lg"
                   />
                 ))}
               </div>

@@ -14,7 +14,7 @@ export const inputCheckboxVariants = tv({
   variants: {
     variant: {
       default:
-        "border-2 border-solid border-border-primary not-disabled:hover:border-border-active not-disabled:checked:border-accent-brand not-disabled:checked:bg-accent-brand not-disabled:group-hover:checked:border-accent-brand-light not-disabled:group-hover:checked:bg-accent-brand-light cursor-pointer",
+        "border-2 border-solid border-border-primary not-disabled:not-checked:hover:border-border-active not-disabled:checked:border-accent-brand not-disabled:checked:bg-accent-brand not-disabled:group-hover:checked:border-accent-brand-light not-disabled:group-hover:checked:bg-accent-brand-light cursor-pointer",
     },
     size: {
       sm: "size-3 rounded-sm",
