@@ -1,5 +1,6 @@
 import { useParams } from "react-router";
 
+import { useAlbums } from "../contexts/albums/hooks/use-albums";
 import { Text } from "../components/text";
 import { Container } from "../components/container";
 import { Skeleton } from "../components/skeleton";
@@ -8,18 +9,13 @@ import { ImagePreview } from "../components/image-preview";
 import { Button } from "../components/button";
 import { AlbumsListSelectable } from "../contexts/albums/components/albums-list-selectable";
 import type { PhotoType } from "../contexts/photos/models/photo";
-import type { AlbumType } from "../contexts/albums/models/album";
 
 export function PagePhotoDetails() {
   const { id } = useParams();
 
-  const isLoadingPhoto = false;
+  const { albums, isLoadingAlbums } = useAlbums();
 
-  const albums = [
-    { id: "a", title: "Viagem" },
-    { id: "b", title: "Fotografia" },
-    { id: "c", title: "Cidade" },
-  ] as AlbumType[];
+  const isLoadingPhoto = false;
 
   const photo = {
     id: "123",
@@ -67,7 +63,7 @@ export function PagePhotoDetails() {
           </Text>
 
           <AlbumsListSelectable
-            loading={isLoadingPhoto}
+            isLoadingAlbums={isLoadingAlbums}
             albums={albums}
             photo={photo}
           />

@@ -6,15 +6,15 @@ import type { PhotoType } from "../../photos/models/photo";
 import type { AlbumType } from "../models/album";
 
 interface AlbumsListSelectableProps {
-  loading?: boolean;
-  albums: AlbumType[];
   photo: PhotoType;
+  albums: AlbumType[];
+  isLoadingAlbums?: boolean;
 }
 
 export function AlbumsListSelectable({
-  loading,
-  albums,
   photo,
+  albums,
+  isLoadingAlbums,
 }: AlbumsListSelectableProps) {
   function isChecked(albumId: string) {
     return photo?.albums?.some((album) => album.id === albumId);
@@ -36,7 +36,7 @@ export function AlbumsListSelectable({
 
   return (
     <ul className="flex flex-col gap-4">
-      {!loading &&
+      {!isLoadingAlbums &&
         albums.length > 0 &&
         albums.map((album, index) => (
           <li key={album.id}>
@@ -53,9 +53,9 @@ export function AlbumsListSelectable({
           </li>
         ))}
 
-      {loading &&
+      {isLoadingAlbums &&
         Array.from({ length: 5 }).map((_, index) => (
-          <li>
+          <li key={`albums-list-${index}`}>
             <Skeleton className="h-10" />
           </li>
         ))}

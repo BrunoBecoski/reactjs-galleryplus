@@ -1,6 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 
+import { useAlbums } from "../../albums/hooks/use-albums";
 import { Button } from "../../../components/button";
 import { InputText } from "../../../components/input-text";
 import { Alert } from "../../../components/alert";
@@ -25,13 +26,7 @@ interface PhotoNewDialogProps {
 export function PhotoNewDialog({ trigger }: PhotoNewDialogProps) {
   const from = useForm();
 
-  const isLoadingAlbum = false;
-
-  const albums = [
-    { id: "a", title: "Viagem" },
-    { id: "b", title: "Fotografia" },
-    { id: "c", title: "Cidade" },
-  ];
+  const { albums, isLoadingAlbums } = useAlbums();
 
   return (
     <Dialog>
@@ -58,7 +53,7 @@ export function PhotoNewDialog({ trigger }: PhotoNewDialogProps) {
             <Text variant="label-small">Selecionar álbuns</Text>
 
             <div className="flex flex-wrap gap-3 mt-3">
-              {!isLoadingAlbum &&
+              {!isLoadingAlbums &&
                 albums.length > 0 &&
                 albums?.map((album) => (
                   <Button
@@ -71,7 +66,7 @@ export function PhotoNewDialog({ trigger }: PhotoNewDialogProps) {
                   </Button>
                 ))}
 
-              {isLoadingAlbum &&
+              {isLoadingAlbums &&
                 Array.from({ length: 5 }).map((_, index) => (
                   <Skeleton
                     key={`album-loading-${index}`}

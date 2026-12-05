@@ -8,12 +8,12 @@ import type { AlbumType } from "../models/album";
 
 interface AlbumsFilterProps extends React.ComponentProps<"div"> {
   albums: AlbumType[];
-  loading?: boolean;
+  isLoadingAlbums?: boolean;
 }
 
 export function AlbumsFilter({
   albums,
-  loading,
+  isLoadingAlbums,
   className,
   ...props
 }: AlbumsFilterProps) {
@@ -25,7 +25,7 @@ export function AlbumsFilter({
       <Text variant="heading-small">Álbuns</Text>
 
       <div className="flex gap-3">
-        {!loading ? (
+        {!isLoadingAlbums ? (
           <>
             <Button variant="primary" size="sm">
               Todos
