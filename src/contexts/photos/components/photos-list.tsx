@@ -1,14 +1,14 @@
 import { Text } from "../../../components/text";
 import { PhotoWidget } from "./photo-widget";
-import type { PhotoType } from "../models/photo";
 import { Skeleton } from "../../../components/skeleton";
+import type { PhotoType } from "../models/photo";
 
 interface PhotosListProps {
   photos: PhotoType[];
-  loading?: boolean;
+  isLoadingPhotos?: boolean;
 }
 
-export function PhotosList({ photos, loading }: PhotosListProps) {
+export function PhotosList({ photos, isLoadingPhotos }: PhotosListProps) {
   return (
     <div className="space-y-6">
       <Text
@@ -17,13 +17,13 @@ export function PhotosList({ photos, loading }: PhotosListProps) {
         className="flex items-center justify-end gap-1 text-accent-span"
       >
         Total:{" "}
-        {!loading ? (
+        {!isLoadingPhotos ? (
           <div>{photos.length}</div>
         ) : (
           <Skeleton className="size-6" />
         )}
       </Text>
-      {!loading && photos.length > 0 && (
+      {!isLoadingPhotos && photos.length > 0 && (
         <div className="grid grid-cols-5 gap-9">
           {photos.map((photo) => (
             <PhotoWidget key={photo.id} photo={photo} />
@@ -31,18 +31,18 @@ export function PhotosList({ photos, loading }: PhotosListProps) {
         </div>
       )}
 
-      {loading && (
+      {isLoadingPhotos && (
         <div className="grid grid-cols-5 gap-9">
           {Array.from({ length: 10 }).map((_, index) => (
             <PhotoWidget
               key={`photo-loading-${index}`}
               photo={{} as PhotoType}
-              loading
+              loading={isLoadingPhotos}
             />
           ))}
         </div>
       )}
-      {!loading && photos.length === 0 && (
+      {!isLoadingPhotos && photos.length === 0 && (
         <div className="flex justify-center items-center h-full">
           <Text variant="paragraph-large">Nenhuma foto encontrada</Text>
         </div>
