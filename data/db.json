@@ -1,5 +1,46 @@
 {
-  "photos": [],
-  "albums": [],
-  "photosOnAlbums": []
+  "photos": [
+    {
+      "id": "2c5c7647-042f-46ee-b5c4-5d3eaaf06bb8",
+      "title": "Foto um",
+      "albumsIds": [],
+      "imageId": "9ab17bbf-1fae-4072-b78f-b0364e7613f2.png"
+    },
+    {
+      "id": "51139103-8e2a-43ed-bc51-12e0c0ade1fa",
+      "title": "Foto dois",
+      "albumsIds": [],
+      "imageId": "115d24ae-a329-4321-89a5-1fc6c16f4d05.png"
+    },
+    {
+      "id": "b2c25446-afcf-4756-bd18-d9a6f3e3ed78",
+      "title": "Foto três",
+      "albumsIds": [],
+      "imageId": "a5ff2ef8-8a31-41e8-bdad-681fb62aa14f.png"
+    }
+  ],
+  "albums": [
+    {
+      "id": "e3d9f93b-4fd8-4db1-9f38-75820fdddb9d",
+      "title": "Album 1"
+    },
+    {
+      "id": "d3ed661a-06ce-45a5-b7ea-5a62422eeaec",
+      "title": "Album 2"
+    }
+  ],
+  "photosOnAlbums": [
+    {
+      "photoId": "2c5c7647-042f-46ee-b5c4-5d3eaaf06bb8",
+      "albumId": "e3d9f93b-4fd8-4db1-9f38-75820fdddb9d"
+    },
+    {
+      "photoId": "b2c25446-afcf-4756-bd18-d9a6f3e3ed78",
+      "albumId": "d3ed661a-06ce-45a5-b7ea-5a62422eeaec"
+    },
+    {
+      "photoId": "51139103-8e2a-43ed-bc51-12e0c0ade1fa",
+      "albumId": "e3d9f93b-4fd8-4db1-9f38-75820fdddb9d"
+    }
+  ]
 }
