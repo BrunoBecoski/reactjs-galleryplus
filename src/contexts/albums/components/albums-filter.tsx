@@ -1,6 +1,7 @@
 import React from "react";
 import cx from "classnames";
 
+import { usePhotos } from "../../photos/hooks/use-photos";
 import { Button } from "../../../components/button";
 import { Text } from "../../../components/text";
 import { Skeleton } from "../../../components/skeleton";
@@ -17,6 +18,8 @@ export function AlbumsFilter({
   className,
   ...props
 }: AlbumsFilterProps) {
+  const { filters } = usePhotos();
+
   return (
     <div
       className={cx("flex items-center gap-3.5 overflow-x-auto", className)}
@@ -27,11 +30,20 @@ export function AlbumsFilter({
       <div className="flex gap-3">
         {!isLoadingAlbums ? (
           <>
-            <Button variant="primary" size="sm">
+            <Button
+              variant={filters.albumId === null ? "primary" : "ghost"}
+              size="sm"
+              onClick={() => filters.setAlbumId(null)}
+            >
               Todos
             </Button>
             {albums.map((album) => (
-              <Button key={album.id} variant="ghost" size="sm">
+              <Button
+                key={album.id}
+                variant={filters.albumId === album.id ? "primary" : "ghost"}
+                size="sm"
+                onClick={() => filters.setAlbumId(album.id)}
+              >
                 {album.title}
               </Button>
             ))}
