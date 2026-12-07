@@ -6,14 +6,16 @@ import type { PhotoType } from "../models/photo";
 
 const toSearchParams = createSerializer({
   albumId: parseAsString,
+  q: parseAsString,
 });
 
 export function usePhotos() {
   const [albumId, setAlbumId] = useQueryState("albumId");
+  const [q, setQ] = useQueryState("q");
 
   const { data, isLoading } = useQuery<PhotoType[]>({
-    queryKey: ["photos", albumId],
-    queryFn: () => fetcher(`/photos${toSearchParams({ albumId })}`),
+    queryKey: ["photos", albumId, q],
+    queryFn: () => fetcher(`/photos${toSearchParams({ albumId, q })}`),
   });
 
   return {
@@ -22,6 +24,8 @@ export function usePhotos() {
     filters: {
       albumId,
       setAlbumId,
+      q,
+      setQ,
     },
   };
 }
