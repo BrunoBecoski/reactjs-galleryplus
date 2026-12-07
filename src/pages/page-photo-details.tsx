@@ -1,5 +1,6 @@
 import { useParams } from "react-router";
 
+import { usePhoto } from "../contexts/photos/hooks/use-photo";
 import { useAlbums } from "../contexts/albums/hooks/use-albums";
 import { Text } from "../components/text";
 import { Container } from "../components/container";
@@ -8,21 +9,20 @@ import { PhotosNavigator } from "../contexts/photos/components/photos-navigator"
 import { ImagePreview } from "../components/image-preview";
 import { Button } from "../components/button";
 import { AlbumsListSelectable } from "../contexts/albums/components/albums-list-selectable";
-import type { PhotoType } from "../contexts/photos/models/photo";
 
 export function PagePhotoDetails() {
   const { id } = useParams();
+  const { photo, previousPhotoId, nextPhotoId, isLoadingPhoto } = usePhoto(id);
 
   const { albums, isLoadingAlbums } = useAlbums();
 
-  const isLoadingPhoto = false;
-
-  const photo = {
-    id: "123",
-    title: "Torre",
-    imageId: "portrait-tower.png",
-    albums,
-  } as PhotoType;
+  if (!isLoadingPhoto && !photo) {
+    return (
+      <div className="flex justify-center items-center h-full">
+        <Text variant="paragraph-large">Nenhuma foto encontrada</Text>
+      </div>
+    );
+  }
 
   return (
     <Container>
@@ -36,14 +36,18 @@ export function PagePhotoDetails() {
         ) : (
           <Skeleton className="w-48 h-8" />
         )}
-        <PhotosNavigator loading={isLoadingPhoto} />
+        <PhotosNavigator
+          previousPhotoId={previousPhotoId}
+          nextPhotoId={nextPhotoId}
+          loading={isLoadingPhoto}
+        />
       </header>
 
       <div className="grid grid-cols-[22rem_1fr] gap-24">
         <div className="space-y-3">
           {!isLoadingPhoto ? (
             <ImagePreview
-              src={`/images/${photo?.imageId}`}
+              src={`${import.meta.env.VITE_IMAGES_URL}/${photo?.imageId}`}
               title={photo.title}
               imageClassName="size-88"
             />
