@@ -2,6 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import { usePhoto } from "../hooks/use-photo";
 import { useAlbums } from "../../albums/hooks/use-albums";
 import { Button } from "../../../components/button";
 import { InputText } from "../../../components/input-text";
@@ -27,10 +28,12 @@ interface PhotoNewDialogProps {
 
 export function PhotoNewDialog({ trigger }: PhotoNewDialogProps) {
   const [modalOpen, setModalOpen] = React.useState(false);
+  const [isCreatingPhoto, setIsCreatingPhoto] = React.useTransition();
   const form = useForm<PhotoNewFormSchemaType>({
     resolver: zodResolver(photoNewFormSchema),
   });
 
+  const { createPhoto } = usePhoto();
   const { albums, isLoadingAlbums } = useAlbums();
 
   const file = form.watch("file");
@@ -58,7 +61,10 @@ export function PhotoNewDialog({ trigger }: PhotoNewDialogProps) {
   }
 
   function handleSubmit(payload: PhotoNewFormSchemaType) {
-    console.log(payload);
+    setIsCreatingPhoto(async () => {
+      await createPhoto(payload);
+      setModalOpen(false);
+    });
   }
 
   return (
@@ -125,9 +131,17 @@ export function PhotoNewDialog({ trigger }: PhotoNewDialogProps) {
 
           <DialogFooter>
             <DialogClose asChild>
-              <Button variant="secondary">Cancelar</Button>
+              <Button variant="secondary" disabled={isCreatingPhoto}>
+                Cancelar
+              </Button>
             </DialogClose>
-            <Button type="submit">Adicionar</Button>
+            <Button
+              type="submit"
+              handling={isCreatingPhoto}
+              disabled={isCreatingPhoto}
+            >
+              {isCreatingPhoto ? "Adicionando..." : "Adicionar"}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

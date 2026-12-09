@@ -17,6 +17,23 @@
       "title": "Foto três",
       "albumsIds": [],
       "imageId": "a5ff2ef8-8a31-41e8-bdad-681fb62aa14f.png"
+    },
+    {
+      "id": "028f9103-28e1-42b1-9719-3bbfdf8d01ab",
+      "title": "Gato",
+      "albumsIds": []
+    },
+    {
+      "id": "4178d3aa-3562-4dae-af8d-a77ee9cb127b",
+      "title": "Gato",
+      "albumsIds": [],
+      "imageId": "0583b2de-8202-4c88-9f49-702d27a92cd9.png"
+    },
+    {
+      "id": "b326eaee-c35a-4731-bdb4-92ddae540d11",
+      "title": "Caminhonete",
+      "albumsIds": [],
+      "imageId": "af3c0f98-4260-4ee5-92e9-94d3706f3ea5.png"
     }
   ],
   "albums": [
@@ -41,6 +58,10 @@
     {
       "photoId": "51139103-8e2a-43ed-bc51-12e0c0ade1fa",
       "albumId": "e3d9f93b-4fd8-4db1-9f38-75820fdddb9d"
+    },
+    {
+      "photoId": "4178d3aa-3562-4dae-af8d-a77ee9cb127b",
+      "albumId": "d3ed661a-06ce-45a5-b7ea-5a62422eeaec"
     }
   ]
 }
