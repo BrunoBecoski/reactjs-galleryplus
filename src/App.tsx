@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NuqsAdapter } from "nuqs/adapters/react-router/v8";
+import { Toaster } from "sonner";
 
 import { LayoutMain } from "./pages/layout-main";
 import { PageHome } from "./pages/page-home";
@@ -13,6 +14,7 @@ export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <NuqsAdapter>
+        <Toaster position="bottom-center" theme="dark" />
         <BrowserRouter>
           <Routes>
             <Route element={<LayoutMain />}>

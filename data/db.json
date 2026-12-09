@@ -34,6 +34,18 @@
       "title": "Caminhonete",
       "albumsIds": [],
       "imageId": "af3c0f98-4260-4ee5-92e9-94d3706f3ea5.png"
+    },
+    {
+      "id": "bdfadc9f-82f8-43bd-80f6-a1e3242cb061",
+      "title": "Café",
+      "albumsIds": [],
+      "imageId": "0c1506a1-2aca-49dd-a108-db11ab5039ea.png"
+    },
+    {
+      "id": "3d168908-5ef2-462c-8888-f7ebe20e0406",
+      "title": "Árvore",
+      "albumsIds": [],
+      "imageId": "219161f4-90e5-481d-9313-e566060138f9.png"
     }
   ],
   "albums": [
@@ -62,6 +74,18 @@
     {
       "photoId": "4178d3aa-3562-4dae-af8d-a77ee9cb127b",
       "albumId": "d3ed661a-06ce-45a5-b7ea-5a62422eeaec"
+    },
+    {
+      "photoId": "bdfadc9f-82f8-43bd-80f6-a1e3242cb061",
+      "albumId": "d3ed661a-06ce-45a5-b7ea-5a62422eeaec"
+    },
+    {
+      "photoId": "bdfadc9f-82f8-43bd-80f6-a1e3242cb061",
+      "albumId": "e3d9f93b-4fd8-4db1-9f38-75820fdddb9d"
+    },
+    {
+      "photoId": "3d168908-5ef2-462c-8888-f7ebe20e0406",
+      "albumId": "e3d9f93b-4fd8-4db1-9f38-75820fdddb9d"
     }
   ]
 }

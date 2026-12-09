@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 
 import { api, fetcher } from "../../../helpers/api";
 import type { PhotoType } from "../models/photo";
@@ -43,7 +44,11 @@ export function usePhoto(id?: string) {
       }
 
       queryClient.invalidateQueries({ queryKey: ["photos"] });
+
+      toast.success("Foto criada com sucesso");
     } catch (error) {
+      toast.error("Erro ao criar foto");
+
       throw error;
     }
   }
