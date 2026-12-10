@@ -1,5 +1,8 @@
 import React from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 
+import { albumNewFormSchema, type AlbumNewFormSchemaType } from "../schemas";
 import { usePhotos } from "../../photos/hooks/use-photos";
 import { Button } from "../../../components/button";
 import { InputText } from "../../../components/input-text";
@@ -23,70 +26,99 @@ interface AlbumNewDialogProps {
 }
 
 export function AlbumNewDialog({ trigger }: AlbumNewDialogProps) {
+  const [modalOpen, setModalOpen] = React.useState(false);
+  const form = useForm<AlbumNewFormSchemaType>({
+    resolver: zodResolver(albumNewFormSchema),
+  });
   const { photos, isLoadingPhotos } = usePhotos();
 
   function handleTogglePhoto(selected: boolean, photoId: string) {
-    console.log(photoId, selected);
+    const photosIds = form.getValues("photosIds") || [];
+    let newValue = [];
+
+    if (selected) {
+      newValue = [...photosIds, photoId];
+    } else {
+      newValue = photosIds.filter((id) => id !== photoId);
+    }
+
+    form.setValue("photosIds", newValue);
   }
 
+  function handleSubmit(payload: AlbumNewFormSchemaType) {
+    console.log(payload);
+  }
+
+  React.useEffect(() => {
+    if (!modalOpen) {
+      form.reset();
+    }
+  }, [modalOpen, form]);
+
   return (
-    <Dialog>
+    <Dialog open={modalOpen} onOpenChange={setModalOpen}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent>
-        <DialogHeader>Criar álbum</DialogHeader>
+        <form onSubmit={form.handleSubmit(handleSubmit)}>
+          <DialogHeader>Criar álbum</DialogHeader>
 
-        <DialogBody className="flex flex-col gap-5">
-          <InputText placeholder="Adicione um título" />
+          <DialogBody className="flex flex-col gap-5">
+            <InputText
+              placeholder="Adicione um título"
+              error={form.formState.errors.title?.message}
+              {...form.register("title")}
+            />
 
-          <div className="space-y-3">
-            <Text as="p" variant="label-small">
-              Fotos cadastradas
-            </Text>
+            <div className="space-y-3">
+              <Text as="p" variant="label-small">
+                Fotos cadastradas
+              </Text>
 
-            {!isLoadingPhotos && (
-              <div className="flex flex-wrap gap-2">
-                {photos.map((photo) => (
-                  <PhotoImageSelectable
-                    key={photo.id}
-                    src={`${import.meta.env.VITE_IMAGES_URL}/${photo.imageId}`}
-                    title={photo.title}
-                    imageClassName="size-20"
-                    onSelectImage={(selected) =>
-                      handleTogglePhoto(selected, photo.id)
-                    }
-                  />
-                ))}
-              </div>
-            )}
+              {!isLoadingPhotos && (
+                <div className="flex flex-wrap gap-2">
+                  {photos.map((photo) => (
+                    <PhotoImageSelectable
+                      key={photo.id}
+                      src={`${import.meta.env.VITE_IMAGES_URL}/${photo.imageId}`}
+                      title={photo.title}
+                      imageClassName="size-20"
+                      onSelectImage={(selected) =>
+                        handleTogglePhoto(selected, photo.id)
+                      }
+                    />
+                  ))}
+                </div>
+              )}
 
-            {isLoadingPhotos && (
-              <div className="flex flex-wrap gap-2">
-                {Array.from({ length: 4 }).map((_, index) => (
-                  <Skeleton
-                    key={`photo-loading-${index}`}
-                    className="size-20 rounded-lg"
-                  />
-                ))}
-              </div>
-            )}
+              {isLoadingPhotos && (
+                <div className="flex flex-wrap gap-2">
+                  {Array.from({ length: 4 }).map((_, index) => (
+                    <Skeleton
+                      key={`photo-loading-${index}`}
+                      className="size-20 rounded-lg"
+                    />
+                  ))}
+                </div>
+              )}
 
-            {!isLoadingPhotos && photos.length === 0 && (
-              <div className="w-full flex flex-col justify-center items-center gap-3">
-                <SelectCheckboxImg />
-                <Text variant="paragraph-medium" className="text-center">
-                  Nenhuma foto disponível para seleção
-                </Text>
-              </div>
-            )}
-          </div>
-        </DialogBody>
+              {!isLoadingPhotos && photos.length === 0 && (
+                <div className="w-full flex flex-col justify-center items-center gap-3">
+                  <SelectCheckboxImg />
+                  <Text variant="paragraph-medium" className="text-center">
+                    Nenhuma foto disponível para seleção
+                  </Text>
+                </div>
+              )}
+            </div>
+          </DialogBody>
 
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="secondary">Cancelar</Button>
-          </DialogClose>
-          <Button>Criar</Button>
-        </DialogFooter>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="secondary">Cancelar</Button>
+            </DialogClose>
+            <Button type="submit">Criar</Button>
+          </DialogFooter>
+        </form>
       </DialogContent>
     </Dialog>
   );
