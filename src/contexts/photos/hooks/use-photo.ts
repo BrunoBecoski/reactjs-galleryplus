@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
+import { usePhotoAlbums } from "./use-photo-albums";
 import { api, fetcher } from "../../../helpers/api";
 import type { PhotoType } from "../models/photo";
 import type { PhotoNewFormSchemaType } from "../schemas";
@@ -18,6 +19,7 @@ export function usePhoto(id?: string) {
   });
 
   const queryClient = useQueryClient();
+  const { managePhotoOnAlbum } = usePhotoAlbums();
 
   async function createPhoto(payload: PhotoNewFormSchemaType) {
     try {
@@ -38,9 +40,7 @@ export function usePhoto(id?: string) {
       );
 
       if (payload.albumsIds && payload.albumsIds.length > 0) {
-        await api.put(`/photos/${photo.id}/albums`, {
-          albumsIds: payload.albumsIds,
-        });
+        await managePhotoOnAlbum(photo.id, payload.albumsIds);
       }
 
       queryClient.invalidateQueries({ queryKey: ["photos"] });

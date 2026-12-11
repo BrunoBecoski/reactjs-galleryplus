@@ -3,12 +3,14 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import { api } from "../../../helpers/api";
 import { usePhotos } from "../../photos/hooks/use-photos";
+import { usePhotoAlbums } from "../../photos/hooks/use-photo-albums";
 import type { AlbumType } from "../models/album";
 import type { AlbumNewFormSchemaType } from "../schemas";
 
 export function useAlbum() {
   const queryClient = useQueryClient();
   const { photos } = usePhotos();
+  const { managePhotoOnAlbum } = usePhotoAlbums();
 
   async function createAlbum(payload: AlbumNewFormSchemaType) {
     try {
@@ -24,9 +26,7 @@ export function useAlbum() {
                 .find((photo) => photo.id === photoId)
                 ?.albums?.map((album) => album.id) || [];
 
-            return api.put(`/photos/${photoId}/albums`, {
-              albumsIds: [...photoAlbumsIds, album.id],
-            });
+            return managePhotoOnAlbum(photoId, [...photoAlbumsIds, album.id]);
           }),
         );
       }
