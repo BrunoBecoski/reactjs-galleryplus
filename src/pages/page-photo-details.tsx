@@ -1,3 +1,4 @@
+import React from "react";
 import { useParams } from "react-router";
 
 import { usePhoto } from "../contexts/photos/hooks/use-photo";
@@ -12,9 +13,18 @@ import { AlbumsListSelectable } from "../contexts/albums/components/albums-list-
 
 export function PagePhotoDetails() {
   const { id } = useParams();
-  const { photo, previousPhotoId, nextPhotoId, isLoadingPhoto } = usePhoto(id);
+  const { photo, previousPhotoId, nextPhotoId, isLoadingPhoto, deletePhoto } =
+    usePhoto(id);
 
   const { albums, isLoadingAlbums } = useAlbums();
+
+  const [isDeletingPhoto, setIsDeletingPhoto] = React.useTransition();
+
+  function handleDeletePhoto() {
+    setIsDeletingPhoto(async () => {
+      await deletePhoto(photo!.id);
+    });
+  }
 
   if (!isLoadingPhoto && !photo) {
     return (
@@ -55,7 +65,14 @@ export function PagePhotoDetails() {
             <Skeleton className="size-88" />
           )}
           {!isLoadingPhoto ? (
-            <Button variant="destructive">Excluir</Button>
+            <Button
+              variant="destructive"
+              onClick={handleDeletePhoto}
+              disabled={isDeletingPhoto}
+              handling={isDeletingPhoto}
+            >
+              {isDeletingPhoto ? "Excluindo..." : "Excluir"}
+            </Button>
           ) : (
             <Skeleton className="w-20 h-10" />
           )}
